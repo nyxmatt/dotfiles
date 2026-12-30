@@ -54,6 +54,12 @@ alias gcc='gcc -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wformat=2 -Werror
 alias cc='gcc -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wformat=2 -Werror -g'
 alias cd-school='cd ~/Documents/Course_Repo/Level_200/Semester_1'
 alias open='xdg-open'
+alias pn='playerctl next'
+alias pp='playerctl previous'
+alias ppa='playerctl pause'
+alias ppl='playerctl play'
+alias plt='playerctl loop track'
+alias plp='playerctl loop playlist'
 
 PROMPT='[%F{green}%n%f@%m %~]%# '
 #PROMPT='%n%f@%F{red}%m%f %~%# '
