@@ -1,5 +1,6 @@
 sway|symlink|.config
 vimrc|symlink|.config/vim
+zshrc|symlink|
 mimeapps.list|symlink|.config
 mako|symlink|.config
 foot|symlink|.config
