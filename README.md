@@ -71,10 +71,9 @@ chmod +x deploy.sh
 ## kanata
 
 `config.kbd` remaps Caps Lock: holding the key acts as Ctrl, and double-tapping it
-toggles Caps Lock. The physical Esc key is unchanged.
-
-kanata reads the file from `/etc/kanata/config.kbd`. `deploy.sh` does not link it, so
-copy it there by hand.
+toggles Caps Lock. `config.kbd` is just a copy of `/etc/kanata/config.kbd` and isn't symlinked
+by `deploy.sh` like most of the other files. Hence, you'd have to copy that file into
+`etc/kanata/config.kbd` for the remapping to take effect.
 
 ## Credits
 
