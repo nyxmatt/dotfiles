@@ -33,6 +33,7 @@ set relativenumber              " relative offsets elsewhere, for {count}j/k
 " Indentation (4-space)
 " ---------------------------------------------------------------------------
 set tabstop=4                   " columns per literal \t
+set softtabstop=4
 set shiftwidth=4                " columns per >>, <<, cindent step
 set expandtab                   " tabs expand to spaces on insert
 set autoindent                  " carry indent to new line
