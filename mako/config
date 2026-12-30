@@ -1,0 +1,14 @@
+layer=overlay
+on-notify=exec pw-play /usr/share/sounds/freedesktop/stereo/message-new-instant.oga
+default-timeout=3000
+ignore-timeout=1
+
+[urgency=critical]
+default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1
+on-notify=none
+
+[app-name=batsignal]
+ignore-timeout=0

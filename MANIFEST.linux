@@ -1,0 +1,9 @@
+sway|symlink|.config
+vimrc|symlink|.config/vim
+mimeapps.list|symlink|.config
+mako|symlink|.config
+foot|symlink|.config
+emacs/init.el|symlink|.config
+emacs/custom.el|symlink|.config
+emacs/early-init.el|symlink|.config
+emacs/themes|symlink|.config

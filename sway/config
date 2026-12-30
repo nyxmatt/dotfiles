@@ -1,0 +1,300 @@
+# Based on the Sway 1.12 default config.
+# Reference: man 5 sway
+
+### Variables
+#
+# Logo key. Use Mod1 for Alt.
+set $mod Mod4
+# Home row direction keys, like vim
+set $left h
+set $down j
+set $up k
+set $right l
+# Your preferred terminal emulator
+set $term foot
+# centred launcher instead of wmenu-run
+set $menu j4-dmenu-desktop --dmenu='wmenu -i -f "Iosevka 14" -p "Launch:"' --term-mode kitty --term foot --no-generic --i3-ipc
+# lock command (waylock: colours for idle, typing, wrong password)
+set $lock waylock -fork-on-lock -init-color 0x181818 -input-color 0x3465a4 -fail-color 0xa40000
+
+### Appearance and focus
+font pango:Iosevka 12
+focus_follows_mouse no
+hide_edge_borders both
+# Tabbed title bar on every workspace, as on his stream
+workspace_layout tabbed
+
+### Output configuration
+#
+# Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
+output * bg /home/nyxmatt/Pictures/Wallpaper/11356475-3723734253.png fill
+#
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+exec swayidle -w \
+         before-sleep '$lock' \
+         lock '$lock'
+
+### Input configuration (matches your GNOME settings)
+# Find device names with: swaymsg -t get_inputs
+input type:touchpad {
+    events enabled
+    dwt enabled
+    tap enabled
+    click_method clickfinger
+    natural_scroll enabled
+    middle_emulation enabled
+    accel_profile adaptive
+    pointer_accel 0.5
+}
+
+# Mice: traditional scrolling, middle speed, acceleration on
+input type:pointer {
+    left_handed disabled
+    natural_scroll disabled
+    accel_profile adaptive
+    pointer_accel 0
+}
+
+# TrackPoint: faster than the mouse. If it feels unchanged, check the
+# name with: swaymsg -t get_inputs | grep -i -B1 -A3 trackpoint
+input "2:10:TPPS/2_Elan_TrackPoint" {
+    accel_profile adaptive
+    pointer_accel 0.5
+}
+
+# Key repeat: 300 ms delay, 40 per second. Caps Lock is handled by kanata.
+input type:keyboard {
+    repeat_delay 300
+    repeat_rate 40
+}
+
+### Display (ADDED)
+# Laptop screen at 1.25x. Check the name with: swaymsg -t get_outputs
+output eDP-1 scale 1
+
+### Key bindings
+#
+# Basics:
+#
+    # Start a terminal
+    bindsym $mod+Return exec $term
+
+    # Kill focused window (Super+Q as well, like GNOME)
+    bindsym $mod+Shift+q kill
+    bindsym $mod+q kill
+
+    # Start your launcher
+    bindsym $mod+d exec $menu 
+
+    # Drag floating windows by holding down $mod and left mouse button.
+    # Resize them with right mouse button + $mod.
+    # Despite the name, also works for non-floating windows.
+    # Change normal to inverse to use left mouse button for resizing and right
+    # mouse button for dragging.
+    floating_modifier $mod normal
+
+    # Reload the configuration file
+    bindsym $mod+Shift+c reload
+
+    # Exit sway (logs you out of your Wayland session)
+    # power menu (lock, log out, suspend, reboot, shut down)
+    bindsym $mod+Shift+e exec ~/.config/sway/power-menu.sh
+#
+# Moving around:
+#
+    # Move your focus around
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+    # Or use $mod+[up|down|left|right]
+    bindsym $mod+Left focus left
+    bindsym $mod+Down focus down
+    bindsym $mod+Up focus up
+    bindsym $mod+Right focus right
+
+    # Move the focused window with the same, but add Shift
+    bindsym $mod+Shift+$left move left
+    bindsym $mod+Shift+$down move down
+    bindsym $mod+Shift+$up move up
+    bindsym $mod+Shift+$right move right
+    # Ditto, with arrow keys
+    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+Down move down
+    bindsym $mod+Shift+Up move up
+    bindsym $mod+Shift+Right move right
+#
+# Workspaces:
+#
+    # Switch to workspace
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    # Move focused container to workspace
+    bindsym $mod+Shift+1 move container to workspace number 1
+    bindsym $mod+Shift+2 move container to workspace number 2
+    bindsym $mod+Shift+3 move container to workspace number 3
+    # Note: workspaces can have any name you want, not just numbers.
+    # We just use 1-10 as the default.
+#
+# Layout stuff:
+#
+    # You can "split" the current object of your focus with
+    # $mod+b or $mod+v, for horizontal and vertical splits
+    # respectively.
+    bindsym $mod+b splith
+    bindsym $mod+v splitv
+
+    # Switch the current container between different layout styles
+    bindsym $mod+s layout stacking
+    bindsym $mod+w layout tabbed
+    bindsym $mod+e layout toggle split
+
+    # Make the current focus fullscreen
+    bindsym $mod+f fullscreen
+
+    # Toggle the current focus between tiling and floating mode
+    bindsym $mod+Shift+space floating toggle
+
+    # Swap focus between the tiling area and the floating area
+    bindsym $mod+space focus mode_toggle
+
+    # Move focus to the parent container
+    bindsym $mod+a focus parent
+
+    # cycle windows (tabs) on this workspace
+    bindsym $mod+Tab focus next
+    bindsym $mod+Shift+Tab focus prev
+#
+# Scratchpad:
+#
+    # Sway has a "scratchpad", which is a bag of holding for windows.
+    # You can send windows there and get them back later.
+
+    # Move the currently focused window to the scratchpad
+    bindsym $mod+Shift+minus move scratchpad
+
+    # Show the next scratchpad window or hide the focused scratchpad window.
+    # If there are multiple scratchpad windows, this command cycles through them.
+    bindsym $mod+minus scratchpad show
+#
+# Resizing containers:
+#
+mode "resize" {
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+
+    # Ditto, with arrow keys
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+#
+# Utilities:
+#
+    # Special keys to adjust volume via PulseAudio
+bindsym --locked XF86AudioMute exec 'pactl set-sink-mute @DEFAULT_SINK@ toggle; pactl get-sink-mute @DEFAULT_SINK@ | grep -q yes && amixer -c Generic_1 -q sset Master mute || amixer -c Generic_1 -q sset Master unmute; pkill -USR1 -F "$XDG_RUNTIME_DIR/sway-status.pid"'
+    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5% && pkill -USR1 -F "$XDG_RUNTIME_DIR/sway-status.pid"
+    bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ && pkill -USR1 -F "$XDG_RUNTIME_DIR/sway-status.pid"
+bindsym --locked XF86AudioMicMute exec 'pactl set-source-mute @DEFAULT_SOURCE@ toggle; pactl get-source-mute @DEFAULT_SOURCE@ | grep -q yes && amixer -c Generic_1 -q sset "Mic ACP LED" nocap || amixer -c Generic_1 -q sset "Mic ACP LED" cap; pkill -USR1 -F "$XDG_RUNTIME_DIR/sway-status.pid"'
+
+    # Special keys to control media via playerctl
+    bindsym --locked XF86AudioPlay exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioPrev exec playerctl previous
+    bindsym --locked XF86AudioNext exec playerctl next
+    bindsym --locked XF86AudioStop exec playerctl stop
+
+    # Special keys to adjust brightness via brightnessctl
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%- && kill -USR1 "$(cat $XDG_RUNTIME_DIR/sway-status.pid)"
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+ && kill -USR1 "$(cat $XDG_RUNTIME_DIR/sway-status.pid)"
+
+    # screenshots
+    # Print: whole screen to the clipboard
+    bindsym Print exec grim - | wl-copy
+    # Shift+Print: selected region to the clipboard
+    bindsym Shift+Print exec grim -g "$(slurp)" - | wl-copy
+    # Ctrl+Print: whole screen to a file
+    bindsym Ctrl+Print exec grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
+    #Ctrl+Shift+Print: selected region to a file
+    bindsym Ctrl+Shift+Print exec grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
+
+    # lock now
+    bindsym $mod+Escape exec $lock
+
+    # clipboard history
+    bindsym $mod+Shift+v exec cliphist list | wmenu -l 10 -f "Iosevka 14" | cliphist decode | wl-copy
+
+    # dismiss all notifications
+    bindsym $mod+n exec makoctl dismiss --all
+
+    # network settings (nmtui in a floating terminal)
+    bindsym $mod+Shift+n exec foot --app-id=nmtui nmtui
+    for_window [app_id="nmtui"] floating enable
+
+    # megasync (floating window)
+    for_window [class="(?i)megasync" title="^(?!MEGAsync$).*"] floating enable, resize set 720 640, move position center
+
+    # night light warmer / cooler / on-off
+    bindsym $mod+Ctrl+f exec ~/.config/sway/nightlight.sh warmer
+    bindsym $mod+Ctrl+b exec ~/.config/sway/nightlight.sh cooler
+    bindsym $mod+Ctrl+n exec ~/.config/sway/nightlight.sh toggle
+
+#
+# Status Bar:
+#
+# Read `man 5 sway-bar` for more information about this section.
+# bottom bar fed by i3status
+bar {
+    position bottom
+    status_command ~/.config/sway/status.sh
+
+    colors {
+        statusline #ffffff
+        background #323232
+        inactive_workspace #32323200 #32323200 #5c5c5c
+    }
+}
+
+include /etc/sway/config.d/*
+
+### Background programs (ADDED)
+# mako (notifications) is started by D-Bus when first needed.
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec rm -f ~/.cache/cliphist/db
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+# Night light, using Accra's coordinates
+#exec ~/.config/sway/nightlight.sh start
+
+### Session setup: keep after the include line (ADDED)
+# Exports the environment, starts sway-session.target, opens Emacs
+exec ~/.config/sway/session.sh
+
+### Apps at login (ADDED)
+# session.sh opens Emacs, then Firefox, on workspace 1
+exec megasync
+
+# Emoji picker
+bindsym $mod+period exec BEMOJI_PICKER_CMD=/home/nyxmatt/.config/sway/wmenu-emoji bemoji -t
+
+# screen recording with your mic. Press once to start, again to stop.
+    bindsym $mod+Shift+r exec 'pkill -INT -x wf-recorder && notify-send "Recording saved" || { notify-send "Recording: drag a region"; wf-recorder -a -g "$(slurp)" -f ~/Videos/$(date +%F_%H-%M-%S).mp4; }'
+    bindsym $mod+Ctrl+r exec 'pkill -INT -x wf-recorder && notify-send "Recording saved" || { notify-send -t 1500 "Recording whole screen"; wf-recorder -a -f ~/Videos/$(date +%F_%H-%M-%S).mp4; }'

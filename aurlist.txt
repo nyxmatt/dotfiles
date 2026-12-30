@@ -1,0 +1,10 @@
+bemoji
+ccache-ext
+kanata-bin
+localsend-bin
+mullvad-browser-bin
+obs-backgroundremoval
+otf-stix
+paru
+spotify
+visual-studio-code-bin
