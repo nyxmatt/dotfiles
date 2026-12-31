@@ -168,3 +168,5 @@ augroup nyx_build
   autocmd!
   autocmd FileType c,cpp,cs,java,php,python,rust call s:SetBuild()
 augroup END
+
+packadd comment
