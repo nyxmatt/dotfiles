@@ -74,7 +74,7 @@ input type:keyboard {
 }
 
 ### Display (ADDED)
-# Laptop screen at 1.25x. Check the name with: swaymsg -t get_outputs
+# Laptop screen at 1.00x. Check the name with: swaymsg -t get_outputs
 output eDP-1 scale 1
 
 ### Key bindings
