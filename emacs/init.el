@@ -109,6 +109,7 @@ keeping the column you were on."
 
 ;;;; Windows and help ----------------------------------------------------------
 
+(setq suggest-key-bindings 4)
 ;; *Help* and *compilation* share one fixed window at the bottom (40% height).
 (add-to-list 'display-buffer-alist
              '("\\*\\(Help\\|compilation\\)\\*"
