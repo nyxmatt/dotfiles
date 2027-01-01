@@ -1,6 +1,6 @@
 bemoji
 ccache-ext
-kanata-bin
+kanata
 localsend-bin
 mullvad-browser-bin
 obs-backgroundremoval
