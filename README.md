@@ -5,19 +5,6 @@ My configuration files for Arch Linux with Sway.
 The original files are in this repository. `deploy.sh` creates symlinks from their usual
 locations under `$HOME/.config` to the files here, using the list in `MANIFEST.linux`.
 
-## Contents
-
-- `.zshrc`: zsh
-- `vimrc`: Vim
-- `emacs/`: Emacs (init files and themes)
-- `sway/`: Sway, including `session.sh`
-- `foot/`: foot terminal
-- `mako/`: mako notifications
-- `config.kbd`: kanata key remapping
-- `mimeapps.list`: default applications for file types and links
-- `MANIFEST.linux`: list of symlinks to create
-- `deploy.sh`: script that creates the symlinks
-
 ## Required packages
 
 - `git`: cloning this repository
