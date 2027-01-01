@@ -2,7 +2,6 @@
 ;;;; Packages ------------------------------------------------------------------
 
 ;; GNU ELPA and NonGNU ELPA are on by default; MELPA is added for
-(load (locate-user-emacs-file "secrets.el") t)
 
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
@@ -330,5 +329,12 @@ keeping the column you were on."
 (setq org-agenda-templates '(("t" "TODO" entry (file "~/org/todo.org")
                               "* TODO %?")))
 
+(setq epg-pinentry-mode 'loopback)
 (setq plstore-cache-passphrase-for-symmetric-encryption t)
+(load (locate-user-emacs-file "/home/nyxmatt/.config/emacs/secrets.el") t)
+(setq org-agenda-files
+      '("/home/nyxmatt/org/todo.org"
+        "/home/nyxmatt/org/mathiasnyaaba1@gmail.com.org"))
+(setq org-gcal-fetch-file-alist
+      '(("mathiasnyaaba1@gmail.com" . "~/org/mathiasnyaaba1@gmail.com.org")))
 ;;; init.el ends here
