@@ -22,6 +22,7 @@ dotnet-sdk
 ed
 efibootmgr
 emacs-wayland
+evtest
 ex-vi-compat
 fastfetch
 firefox
