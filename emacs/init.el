@@ -129,7 +129,7 @@ keeping the column you were on."
       desktop-load-locked-desktop 'check-pid)
 (setq desktop-path (list user-emacs-directory))
 (setq desktop-auto-save-timeout 1)
-(when (daeomnp)
+(when (daemonp)
   (desktop-save-mode 1))
 ;; Save the session whenever Emacs exits, including when systemd stops it.
 (add-hook 'kill-emacs-hook
